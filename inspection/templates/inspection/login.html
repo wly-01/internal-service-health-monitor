@@ -1,0 +1,19 @@
+{% extends "inspection/layout.html" %}
+{% block title %}登录 · 服务巡检工作台{% endblock %}
+{% block body %}
+<main class="login-page">
+  <div class="login-card">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>服务巡检</div>
+    <h1>登录工作台</h1>
+    <p class="muted">使用管理员账号查看和管理巡检。</p>
+    <form method="post" class="fields">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% if form.errors %}<p class="notice error" role="alert">用户名或密码有误，请重试。</p>{% endif %}
+      <label>用户名 {{ form.username }}</label>
+      <label>密码 {{ form.password }}</label>
+      <button class="primary" type="submit">登录</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

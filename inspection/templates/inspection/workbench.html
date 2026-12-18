@@ -1,0 +1,59 @@
+{% extends "inspection/layout.html" %}
+{% load static %}
+{% block scripts %}<script defer src="{% static 'inspection/workbench.js' %}"></script>{% endblock %}
+{% block body %}
+<div class="shell">
+  <aside class="sidebar">
+    <a href="#overview" class="brand"><span class="brand-mark" aria-hidden="true"></span>服务巡检</a>
+    <nav id="navigation" aria-label="工作台导航">
+      <a href="#overview">总览</a>
+      <a href="#services">服务管理</a>
+      <a href="#checks">巡检历史</a>
+      <a href="#daily-stats">每日统计</a>
+      <a href="#environments">环境管理</a>
+      <a href="#teams">团队管理</a>
+    </nav>
+    <a class="api-link" href="{% url 'api-root' %}">浏览 API ↗</a>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <div><span class="label">企业内网</span><h1 id="heading">巡检总览</h1></div>
+      <form class="account" method="post" action="{% url 'workbench-logout' %}">
+        {% csrf_token %}
+        <span>{{ request.user.get_username }}</span>
+        <button type="submit" class="secondary small">退出</button>
+      </form>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="summary" aria-label="巡检总览" hidden>
+      <div class="hero">
+        <div><h2>服务健康概览</h2><p id="overview-copy">查看各环境的服务状态与最近巡检结果。</p></div>
+        <a class="hero-action" href="#services">管理服务 <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="metrics" class="metrics"></div>
+    </section>
+    <section class="panel" aria-labelledby="panel-heading">
+      <div class="panel-header">
+        <div><h2 id="panel-heading">最近巡检</h2><p id="panel-copy" class="muted"></p></div>
+        <div class="actions">
+          <input id="search" type="search" aria-label="搜索服务" placeholder="搜索服务…" hidden>
+          <button id="refresh" class="secondary" type="button">刷新</button>
+          <button id="create" class="primary" type="button" hidden></button>
+        </div>
+      </div>
+      <div id="content" aria-live="polite"><p class="empty">正在读取巡检数据…</p></div>
+    </section>
+  </main>
+</div>
+<dialog id="editor" aria-labelledby="editor-heading">
+  <form id="record-form">
+    <h2 id="editor-heading"></h2>
+    <div id="editor-fields" class="fields"></div>
+    <p id="editor-error" class="notice error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button id="cancel" class="secondary" type="button">取消</button>
+      <button id="save" class="primary" type="submit">保存</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

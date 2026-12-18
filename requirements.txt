@@ -1,0 +1,7 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<3.17
+celery>=5.5,<5.7
+cryptography>=44
+python-dotenv>=1,<2
+tzdata
+pywin32>=306; sys_platform == 'win32'
